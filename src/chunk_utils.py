@@ -12,7 +12,7 @@ def chunks(lst, length=CHUNK_SIZE):
 
 
 def get_num_chunks(lst):
-    return int(len(lst) / CHUNK_SIZE) + 1
+    return (len(lst) + CHUNK_SIZE - 1) // CHUNK_SIZE
 
 
 def find_chunk_no(large_list, element):

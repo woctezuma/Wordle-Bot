@@ -2,21 +2,23 @@ import pickle
 from pathlib import Path
 
 
-def get_pattern_dict_fname(chunk_no=None):
+def get_pattern_dict_fname(chunk_no=None, cache_dir=".", cache_key=""):
     suffix = f"_{chunk_no}" if chunk_no else ""
-    return f"pattern_dict{suffix}.p"
+    prefix = f"{cache_key}_" if cache_key else ""
+    return Path(cache_dir) / f"{prefix}pattern_dict{suffix}.p"
 
 
-def load_pattern_dict(chunk_no=None):
+def load_pattern_dict(chunk_no=None, cache_dir=".", cache_key=""):
     """Load the cache."""
-    fname = get_pattern_dict_fname(chunk_no)
-    with Path(fname).open("rb") as file:
+    fname = get_pattern_dict_fname(chunk_no, cache_dir, cache_key)
+    with fname.open("rb") as file:
         return pickle.load(file)
 
 
-def save_pattern_dict(pattern_dict, chunk_no=None):
-    fname = get_pattern_dict_fname(chunk_no)
-    with Path(fname).open("wb+") as file:
+def save_pattern_dict(pattern_dict, chunk_no=None, cache_dir=".", cache_key=""):
+    fname = get_pattern_dict_fname(chunk_no, cache_dir, cache_key)
+    fname.parent.mkdir(parents=True, exist_ok=True)
+    with fname.open("wb") as file:
         pickle.dump(pattern_dict, file)
 
 

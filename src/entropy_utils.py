@@ -23,10 +23,15 @@ def calculate_entropies_in_chunks(
     words,
     possible_words,
     num_chunks,
+    pattern_cache=None,
 ):
     entropies = {}
     for chunk_no in range(1, num_chunks + 1):
-        pattern_dict = load_pattern_dict(chunk_no)
+        pattern_dict = (
+            pattern_cache.load_chunk(chunk_no)
+            if pattern_cache is not None
+            else load_pattern_dict(chunk_no)
+        )
 
         candidates = set(pattern_dict).intersection(words)
         chunk_entropies = calculate_entropies(
@@ -45,11 +50,13 @@ def make_a_guess(
     possible_words,
     num_chunks,
     verbose=True,
+    pattern_cache=None,
 ):
     entropies = calculate_entropies_in_chunks(
         words,
         possible_words,
         num_chunks,
+        pattern_cache=pattern_cache,
     )
 
     # Guess the candidate with the highest entropy
@@ -66,6 +73,7 @@ def divide_and_conquer(
     possible_words,
     num_chunks,
     verbose=True,
+    pattern_cache=None,
 ):
     guess_word = None
     max_entropy = None
@@ -76,6 +84,7 @@ def divide_and_conquer(
             possible_words,
             num_chunks,
             verbose=False,
+            pattern_cache=pattern_cache,
         )
 
         if max_entropy is None or max_entropy < subset_max_entropy:

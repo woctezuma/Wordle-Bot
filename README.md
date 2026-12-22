@@ -38,8 +38,23 @@ python wordle.py --game-name dungleon --first-guess ZOCFS
 
 NB: the `"ZOCFS"` guess in Dungleon corresponds to 🧟👹💰🐸💀.
 
+The command prints a summary of wins, average guesses, and the guess distribution. Add `--verbose` to print individual guesses and entropy calculations:
+
+```bash
+python wordle.py --game-name wordle --verbose
+```
+
+Pattern caches are stored in `.cache/` and separated by game and dictionary contents. Delete this folder to rebuild them.
+
 Alternatively, run [`wordle-bot.ipynb`][colab-notebook]
 [![Open In Colab][colab-badge]][colab-notebook]
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+python -m doctest src/pattern_utils.py
+```
 
 ## Results
 
